@@ -17,12 +17,12 @@
 | `--hi` | `#FFFFFF` | 光圈、膠囊標籤 |
 | `--soft` | `rgba(255,255,255,0.13)` | 卡片底 |
 
-做 composition 時，可以直接沿用 `projects/ltc-subsidy-apply/composition/index.html` 的 `data-theme="forest"` 配色區塊。
+做 composition 時，從 `.claude/skills/tongxinyuan-reel/template/index.html` 開始，`data-theme="forest"`。
 
 ## 影片預設
 
 - 成品加速 **1.3 倍**（聲音用 atempo，音調不變），搭配背景輕音樂（音樂比人聲小約 18 dB）。
-- 背景音樂用自己有授權的，或用 `projects/ltc-subsidy-apply/finish.sh` 裡的原創合成音樂。
+- 背景音樂用自己有授權的，或用 `.claude/skills/tongxinyuan-reel/scripts/bgm.py` 原創合成的音樂（`finish.sh` 會自動產生）。
 
 ## 畫面偏好
 
