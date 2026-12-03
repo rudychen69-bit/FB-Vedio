@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("../../../fonts/NotoSansTC-Regular.otf"); }
+@font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("../../../fonts/NotoSansTC-Bold.otf"); }
+@font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("../../../fonts/NotoSansTC-Black.otf"); }
+@font-face { font-family: "Noto Color Emoji"; src: url("../../../fonts/NotoColorEmoji.ttf"); }
+:root { --bg:#44695a; --ink:#fbf7ef; --on:#22302a; --r2:#dcb779; --r3:#f0d3ab; --r4:#a9c4b4; --muted:#d3ddd6; --soft:rgba(255,255,255,.13); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1080px; height:1920px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Noto Color Emoji",sans-serif; padding:70px 70px 0; position:relative; }
+.emo { font-family:"Noto Color Emoji",sans-serif; line-height:1; }
+h1 { font-size:84px; font-weight:900; letter-spacing:.02em; line-height:1.15; }
+h1 span { color:var(--r3); }
+.sub { font-size:40px; font-weight:700; color:var(--muted); margin-top:12px; }
+.flow { position:relative; margin:40px 0 30px; height:1148px; }
+.node { position:absolute; width:410px; height:196px; border-radius:98px; background:var(--r3); color:var(--on);
+  display:flex; align-items:center; gap:14px; padding:0 24px 0 22px; }
+.node.last { background:var(--r2); }
+.node .num { width:62px; height:62px; flex:none; border-radius:50%; background:var(--on); color:var(--r3); display:grid; place-items:center; font-size:36px; font-weight:900; }
+.node .emo { font-size:50px; flex:none; }
+.node b { font-size:40px; font-weight:900; line-height:1.25; white-space:nowrap; }
+.h { position:absolute; height:10px; background:var(--r3); border-radius:5px; }
+.h::after { content:""; position:absolute; top:-13px; border-top:18px solid transparent; border-bottom:18px solid transparent; }
+.h.r::after { right:-14px; border-left:24px solid var(--r3); }
+.h.l::after { left:-14px; border-right:24px solid var(--r3); }
+.v { position:absolute; width:10px; background:var(--r3); border-radius:5px; }
+.v::after { content:""; position:absolute; bottom:-14px; left:-13px; border-left:18px solid transparent; border-right:18px solid transparent; border-top:24px solid var(--r3); }
+.box { background:var(--soft); border-radius:30px; padding:22px 34px; }
+.box h2 { font-size:40px; font-weight:900; margin-bottom:14px; }
+.pay { display:flex; gap:18px; }
+.pay div { flex:1; border-radius:22px; padding:14px 10px; text-align:center; color:var(--on); }
+.pay b { display:block; font-size:52px; font-weight:900; line-height:1.1; }
+.pay span { font-size:30px; font-weight:700; }
+.note { font-size:27px; font-weight:700; color:var(--muted); margin-top:12px; }
+.foot { position:absolute; left:70px; right:70px; bottom:50px; display:flex; justify-content:space-between; align-items:flex-end; }
+.brand b { font-size:44px; font-weight:900; display:block; }
+.brand span { font-size:32px; font-weight:700; color:var(--r3); }
+.src { font-size:25px; font-weight:700; color:var(--muted); text-align:right; line-height:1.45; }
+</style></head><body>
+<h1>長照補助 <span>申請流程</span></h1>
+<div class="sub">從打電話到開始上日照，10 個步驟一次看懂</div>
+
+<div class="flow" id="flow"></div>
+
+<div class="box">
+  <h2>自付比例（政府給付額度內）</h2>
+  <div class="pay">
+    <div style="background:var(--r2)"><span>一般戶</span><b>16%</b></div>
+    <div style="background:var(--r3)"><span>中低收入戶</span><b>5%</b></div>
+    <div style="background:var(--r4)"><span>低收入戶</span><b>0 元</b></div>
+  </div>
+  <div class="note">超過給付額度的部分需自費；資格與額度以照管專員評估為準</div>
+</div>
+
+<div class="foot">
+  <div class="brand"><b>苗栗同心園日照中心</b><span>慶福醫養　037-633962</span></div>
+  <div class="src">資料：衛生福利部、<br>苗栗縣政府長期照護（2026）</div>
+</div>
+
+<script>
+const steps = [
+  ["📞","撥打 1966<br>提交申請"], ["🏠","照管專員<br>到府評估"],
+  ["📋","長照等級<br>額度核定"],     ["📝","日照<br>服務申請"],
+  ["🏢","指定<br>服務單位"],         ["✅","長照<br>審核通過"],
+  ["📨","派案<br>服務單位"],         ["💬","單位<br>聯繫家屬"],
+  ["✍️","簽訂<br>服務契約"],         ["☀️","開始<br>日照服務"],
+];
+const flow = document.getElementById("flow");
+const W = 410, H = 196, GAPY = 42, LX = 0, RX = 940 - W;
+steps.forEach(([e, t], i) => {
+  const row = Math.floor(i / 2), ltr = row % 2 === 0, first = i % 2 === 0;
+  const left = ltr ? (first ? LX : RX) : (first ? RX : LX);
+  const top = row * (H + GAPY);
+  const d = document.createElement("div");
+  d.className = "node" + (i === 9 ? " last" : "");
+  d.style.left = left + "px"; d.style.top = top + "px";
+  d.innerHTML = `<div class="num">${i + 1}</div><span class="emo">${e}</span><b>${t}</b>`;
+  flow.appendChild(d);
+  if (first) {           // 同一排：水平箭頭
+    const a = document.createElement("div");
+    a.className = "h " + (ltr ? "r" : "l");
+    a.style.left = (W + 26) + "px"; a.style.width = (RX - W - 52) + "px"; a.style.top = (top + H / 2 - 5) + "px";
+    flow.appendChild(a);
+  } else if (i < 9) {    // 換排：垂直箭頭
+    const a = document.createElement("div");
+    a.className = "v";
+    a.style.left = (left + W / 2 - 5) + "px"; a.style.top = (top + H + 6) + "px"; a.style.height = (GAPY - 26) + "px";
+    flow.appendChild(a);
+  }
+});
+</script>
+</body></html>
