@@ -21,6 +21,8 @@
 
 ## 影片預設
 
+- 字型：**霞鶩文楷 TC**（`fonts/LXGWWenKaiTC/`，OFL 免費商用），影片與圖卡都用；粗體偏細，標題與重點字加 `-webkit-text-stroke` 描邊。emoji 仍用 Noto Color Emoji。
+
 - 成品加速 **1.3 倍**（聲音用 atempo，音調不變），搭配背景輕音樂（音樂比人聲小約 18 dB）。
 - 背景音樂用自己有授權的，或用 `.claude/skills/tongxinyuan-reel/scripts/bgm.py` 原創合成的音樂（`finish.sh` 會自動產生）。
 

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
     <script src="vendor/gsap.min.js"></script>
+    <!-- 霞鶩文楷 TC（OFL），prepare-composition.py 會複製到 fonts/LXGWWenKaiTC/ -->
+    <link rel="stylesheet" href="fonts/LXGWWenKaiTC/lxgwwenkaitc-regular.css" />
+    <link rel="stylesheet" href="fonts/LXGWWenKaiTC/lxgwwenkaitc-bold.css" />
     <style>
       @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
       @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
@@ -38,7 +41,7 @@
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
-      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      body { font-family: "LXGW WenKai TC", "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
       #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
       .scene { position: absolute; inset: 0; }
       .abs { position: absolute; }
@@ -90,6 +93,12 @@
       .bar-row .bar { height: 76px; border-radius: 20px; transform-origin: 0 50%; }
       .bar-row .val { font-size: 72px; font-weight: 900; line-height: 1; }
 
+      /* 霞鶩文楷粗體較細：加描邊加粗 */
+      .title { -webkit-text-stroke: 2.4px currentColor; }
+      .step b, .step .num, .svc, .pill, .card span, .bar-row .lab, .bar-row .val, #s8-q, #s8-card span, #s8-act { -webkit-text-stroke: 1.2px currentColor; }
+      #captions p { -webkit-text-stroke: 1.6px currentColor; }
+      .emo { -webkit-text-stroke: 0 !important; }
+
       /* 字幕 */
       #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
       #captions p {
@@ -99,9 +108,9 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="62.9" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.3" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="voice.m4a" data-start="0" data-duration="62.9" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="voice.m4a" data-start="0" data-duration="49.5" data-track-index="9" data-volume="1"></audio>
 
       <!-- S1：開場標題（0–7.00） -->
       <section id="g1" class="clip scene" data-start="0" data-duration="7.0" data-track-index="1">
@@ -157,38 +166,15 @@
         </div>
       </section>
 
-      <!-- S6：家人不用一個人扛（46.00–49.40） -->
-      <section id="g6" class="clip scene" data-start="46.0" data-duration="3.4" data-track-index="1">
+      <!-- S6：家人不用一個人扛（46.00–50.30，影片在這裡結束） -->
+      <section id="g6" class="clip scene" data-start="46.0" data-duration="4.3" data-track-index="1">
         <div id="s6-emo" class="abs emo" style="left:0;right:0;top:1060px;text-align:center;font-size:150px">🫂</div>
       </section>
 
-      <!-- S7：完整流程圖總結（49.40–52.90） -->
-      <section id="g7" class="clip scene" data-start="49.4" data-duration="3.5" data-track-index="1">
-        <div id="g7flow" class="abs" style="inset:0">
-          <h1 class="abs title" style="top:190px">申請 4 步驟</h1>
-          <div class="abs step done" style="top:380px"><span class="num">1</span><span class="emo">📞</span><b>撥打 1966</b><span class="pill">前 5 分鐘免費</span></div>
-          <div class="abs step done" style="top:580px"><span class="num">2</span><span class="emo">🏠</span><b>照管專員到府評估</b></div>
-          <div class="abs step done" style="top:780px"><span class="num">3</span><span class="emo">📋</span><b>核定長照等級</b><span class="pill">2 級以上可補助</span></div>
-          <div class="abs step done" style="top:980px"><span class="num">4</span><span class="emo">🤝</span><b>跟專員挑服務</b></div>
-          <div class="abs svc" style="left:65px"><span class="emo">🏡</span>居家照顧</div>
-          <div class="abs svc" style="left:395px"><span class="emo">☀️</span>日照中心</div>
-          <div class="abs svc" style="left:725px"><span class="emo">🚐</span>交通接送</div>
-        </div>
-      </section>
 
-      <!-- S8：結尾 CTA（49.40–62.90）；文字由 project.json 填入 -->
-      <section id="g8" class="clip scene" data-start="52.9" data-duration="10.0" data-track-index="1">
-        <div id="s8-q" class="abs" data-cta="question" style="left:65px;right:65px;top:380px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">家裡長輩也需要人照顧嗎？</div>
-        <div id="s8-card" class="abs" style="left:110px;top:720px;width:860px;height:380px;border-radius:48px;background:#ffffff;color:var(--on);display:flex;align-items:center;justify-content:center;gap:28px">
-          <span class="emo" style="font-size:110px">💬</span>
-          <span style="font-size:84px;font-weight:900">留言</span>
-          <span id="s8-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">補助</span>
-        </div>
-        <div id="s8-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1160px;text-align:center;font-size:56px;font-weight:700;line-height:1.35;text-wrap:balance">傳給你長照補助申請流程和日照收費表！</div>
-      </section>
 
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
-      <div id="captions" class="clip" data-start="0" data-duration="62.9" data-track-index="5" data-hide-from="53.06">
+      <div id="captions" class="clip" data-start="0" data-duration="50.3" data-track-index="5" data-cut="49.6">
         <!-- CAPTIONS:BEGIN -->
         <p data-s="0.64" data-e="2.94">主任，長照補助到底要</p>
         <p data-s="2.94" data-e="4.10">去哪裡申請？</p>
@@ -297,26 +283,22 @@
       // S6（46.00–49.40）
       fadeIn("#s6-emo", 47.6);
 
-      // S7（49.40–52.90）
-      fadeIn("#g7flow", 49.4);
-
-      // S8 CTA（52.90–62.90）
-      gsap.set(["#s8-q", "#s8-card", "#s8-act"], { opacity: 0 });
-      fadeUp("#s8-q", 53.06);
-      pop("#s8-card", 55.56);
-      breathe("#s8-kw", 56.1, 62.8, 1.06);
-      fadeUp("#s8-act", 56.7);
 
       // 字幕
-      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      const capBox = document.getElementById("captions").dataset;
+      const hideFrom = +capBox.hideFrom || Infinity;
+      // data-cut：影片提早結束時，之後的字幕不出現，最後一則留到影片結束
+      const cut = +capBox.cut || Infinity, END = 50.3;
       document.querySelectorAll("#captions p").forEach((p) => {
-        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
-        if (s >= hideFrom) return;
+        const s = +p.dataset.s;
+        let e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom || s >= cut) return;
+        if (e >= cut) e = END;
         tl.set(p, { opacity: 1 }, s);
         tl.set(p, { opacity: 0 }, e);
       });
 
-      tl.set({}, {}, 62.9);
+      tl.set({}, {}, 50.3);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

@@ -5,7 +5,7 @@
   python3 prepare-composition.py projects/<影片名稱> [--html composition/index.html] [--mode composite|overlay|captions]
 
 會做的事：
-  1. 複製 fonts/（Noto Sans TC、Noto Color Emoji）→ composition/fonts/
+  1. 複製 fonts/（Noto Sans TC、Noto Color Emoji；HTML 有用到霞鶩文楷就連 LXGWWenKaiTC/ 一起）→ composition/fonts/
   2. 複製 node_modules/gsap/dist/gsap.min.js → composition/vendor/（沒有就提示 npm install）
   3. 複製 inputs/ 的音檔與影片 → composition/（檔名不變）
   4. 依 storyboard/timing/transcript.srt 產生字幕，填進 HTML 的
@@ -100,6 +100,11 @@ def main():
         dst = comp / "fonts" / f
         if not dst.exists() or dst.stat().st_size != src.stat().st_size:
             shutil.copy2(src, dst)
+    # 霞鶩文楷 TC（HTML 有用到才複製；分割成多個 woff2，整個資料夾一起複製）
+    if "LXGWWenKaiTC" in comp_html.read_text(encoding="utf-8"):
+        wk = ROOT / "fonts" / "LXGWWenKaiTC"
+        if wk.exists():
+            shutil.copytree(wk, comp / "fonts" / "LXGWWenKaiTC", dirs_exist_ok=True)
 
     # 2. GSAP
     gsap = ROOT / "node_modules/gsap/dist/gsap.min.js"
