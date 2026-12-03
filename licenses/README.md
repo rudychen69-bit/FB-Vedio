@@ -5,3 +5,5 @@
 | `.claude/skills/ig-reel`、`ig-caption`、`ig-carousel`、`ig-repurpose`、`ig-human`、`ig-plan`、`ig-profile` | https://github.com/Jakeschincariol/instagram-agent-skill | MIT（`instagram-agent-skill-LICENSE`） | commit d03c56b（2026-11-08 複製，未修改） |
 
 要更新時重新複製上面七個資料夾即可；中文的用法與限制寫在 `.claude/skills/reel-pipeline/SKILL.md`，不改原檔。
+
+- `LXGW-WenKai-TC-OFL.txt`：霞鶩文楷 TC（`fonts/LXGWWenKaiTC/`），SIL Open Font License 1.1，可免費商用。
