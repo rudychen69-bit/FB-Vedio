@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 品牌配色：brands/tongxinyuan/brand.md */
+      :root {
+        --bg: #22302a; --ink: #f3efe6; --hi: #ffffff; --muted: #b4bfb6;
+        --r1: #d98b7a; --r2: #c9a66b; --r3: #e8c9a0; --r4: #7e9a8b;
+        --soft: rgba(243, 239, 230, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+
+      .title { left: 65px; right: 65px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 41px; font-weight: 900; line-height: 1.2;
+      }
+      .badge {
+        width: 86px; height: 86px; border-radius: 50%; background: var(--hi); color: var(--bg);
+        display: grid; place-items: center; font-size: 64px; font-weight: 900; line-height: 1;
+      }
+      .card {
+        background: var(--soft); border-radius: 36px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+      }
+      .footnote { left: 76px; right: 76px; text-align: center; font-size: 37px; font-weight: 700; color: var(--muted); }
+
+      /* 4 步驟流程圖 */
+      .step {
+        left: 65px; width: 950px; height: 170px; border-radius: 30px;
+        display: flex; align-items: center; gap: 22px; padding-left: 30px;
+        background-color: rgba(243, 239, 230, 0.12); color: rgba(243, 239, 230, 0.55);
+      }
+      .step .num {
+        width: 70px; height: 70px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; font-size: 44px; font-weight: 900;
+        border: 5px solid currentColor;
+      }
+      .step .emo { font-size: 70px; }
+      .step b { font-size: 60px; font-weight: 900; white-space: nowrap; }
+      .step .pill { position: absolute; right: 24px; top: 50%; margin-top: -32px; font-size: 36px; padding: 10px 28px; }
+      #ring { left: 51px; width: 978px; height: 198px; border: 9px solid var(--hi); border-radius: 42px; }
+      .svc {
+        top: 1170px; width: 290px; height: 160px; border-radius: 27px; background: var(--soft);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        font-size: 40px; font-weight: 700;
+      }
+      .svc .emo { font-size: 64px; }
+
+      /* 自付比例卡 */
+      .bar-row { left: 70px; right: 70px; }
+      .bar-row .lab { font-size: 50px; font-weight: 700; margin-bottom: 12px; }
+      .bar-row .line { display: flex; align-items: center; gap: 24px; }
+      .bar-row .bar { height: 76px; border-radius: 20px; transform-origin: 0 50%; }
+      .bar-row .val { font-size: 72px; font-weight: 900; line-height: 1; }
+
+      /* 字幕 */
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 69px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.9" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="voice.m4a" data-start="0" data-duration="62.9" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1：開場標題（0–7.00） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="7.0" data-track-index="1">
+        <h1 id="s1-title" class="abs title" style="top:300px">長照補助<br /><span style="color:var(--r3)">去哪申請？</span></h1>
+        <div id="s1-card" class="abs card" style="left:290px;top:680px;width:500px;height:440px">
+          <span class="emo" style="font-size:200px">💬</span>
+          <div id="s1-q" class="abs badge" style="right:-30px;top:-40px">?</div>
+        </div>
+        <div id="s1-pill" class="abs" style="left:0;right:0;top:1180px;text-align:center"><span class="pill" style="font-size:48px"><span class="emo">🙋</span> 每週都被問</span></div>
+      </section>
+
+      <!-- S2：一通電話（7.00–10.40） -->
+      <section id="g2" class="clip scene" data-start="7.0" data-duration="3.4" data-track-index="1">
+        <div id="s2-card" class="abs card" style="left:240px;top:520px;width:600px;height:640px;background:var(--r3);color:var(--bg)">
+          <span class="emo" style="font-size:240px">📞</span>
+          <span style="font-size:84px;font-weight:900">一通電話</span>
+        </div>
+      </section>
+
+      <!-- S3＋S4＋S5：申請 4 步驟（10.40–46.00）；S4 自付比例卡疊在變暗的流程圖上 -->
+      <section id="g3" class="clip scene" data-start="10.4" data-duration="35.6" data-track-index="1">
+        <div id="flow" class="abs" data-layout-allow-occlusion style="inset:0">
+          <h1 id="s3-title" class="abs title" style="top:190px">申請 4 步驟</h1>
+          <div id="st1" class="abs step" data-layout-allow-occlusion data-layout-allow-overlap style="top:380px"><span class="num">1</span><span class="emo">📞</span><b>撥打 1966</b>
+            <span id="st1-pill" class="pill">前 5 分鐘免費</span></div>
+          <div id="st2" class="abs step" data-layout-allow-occlusion data-layout-allow-overlap style="top:580px"><span class="num">2</span><span class="emo">🏠</span><b>照管專員到府評估</b></div>
+          <div id="st3" class="abs step" data-layout-allow-occlusion data-layout-allow-overlap style="top:780px"><span class="num">3</span><span class="emo">📋</span><b>核定長照等級</b>
+            <span id="st3-pill" class="pill">2 級以上可補助</span></div>
+          <div id="st4" class="abs step" data-layout-allow-occlusion data-layout-allow-overlap style="top:980px"><span class="num">4</span><span class="emo">🤝</span><b>跟專員挑服務</b></div>
+          <div id="ring" class="abs" style="top:366px"></div>
+          <div id="svc1" class="abs svc" style="left:65px"><span class="emo">🏡</span>居家照顧</div>
+          <div id="svc2" class="abs svc" style="left:395px"><span class="emo">☀️</span>日照中心</div>
+          <div id="svc3" class="abs svc" style="left:725px"><span class="emo">🚐</span>交通接送</div>
+          <div id="s3-fn" class="abs footnote" style="top:1210px">資料：衛生福利部</div>
+        </div>
+
+        <div id="s4-card" class="abs" data-layout-allow-overlap style="left:40px;top:360px;width:1000px;height:860px;border-radius:40px;background:var(--bg)">
+          <div class="abs" style="inset:0;border-radius:40px;background:var(--soft)"></div>
+          <div class="abs" style="left:0;right:0;top:50px;text-align:center;font-size:72px;font-weight:900">自付比例</div>
+          <div id="b1" class="abs bar-row" style="top:190px">
+            <div class="lab">一般戶</div>
+            <div class="line"><div class="bar" style="width:520px;background:var(--r2)"></div><span class="val" style="color:var(--r2)">16%</span></div>
+          </div>
+          <div id="b2" class="abs bar-row" style="top:380px">
+            <div class="lab">中低收入戶</div>
+            <div class="line"><div class="bar" style="width:163px;background:var(--r3)"></div><span class="val" style="color:var(--r3)">5%</span></div>
+          </div>
+          <div id="b3" class="abs bar-row" style="top:570px">
+            <div class="lab">低收入戶</div>
+            <div class="line"><div class="bar" style="width:24px;background:var(--r4)"></div><span class="val" style="color:var(--r4)">0 元</span></div>
+          </div>
+          <div id="s4-fn" class="abs footnote" style="left:40px;right:40px;top:745px;line-height:1.4">給付額度內的自付比例<br />資料：衛福部、苗栗縣長照中心</div>
+        </div>
+      </section>
+
+      <!-- S6：家人不用一個人扛（46.00–49.40） -->
+      <section id="g6" class="clip scene" data-start="46.0" data-duration="3.4" data-track-index="1">
+        <div id="s6-emo" class="abs emo" style="left:0;right:0;top:1060px;text-align:center;font-size:150px">🫂</div>
+      </section>
+
+      <!-- S8：結尾 CTA（49.40–62.90）；文字由 project.json 填入 -->
+      <section id="g8" class="clip scene" data-start="49.4" data-duration="13.5" data-track-index="1">
+        <div id="s8-q" class="abs" data-cta="question" style="left:65px;right:65px;top:380px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">家裡長輩也需要人照顧嗎？</div>
+        <div id="s8-card" class="abs" style="left:110px;top:720px;width:860px;height:380px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s8-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">補助</span>
+        </div>
+        <div id="s8-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1160px;text-align:center;font-size:56px;font-weight:700;line-height:1.35;text-wrap:balance">傳給你長照補助申請流程和日照收費表！</div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
+      <div id="captions" class="clip" data-start="0" data-duration="62.9" data-track-index="5" data-hide-from="53.06">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.64" data-e="2.94">主任，長照補助到底要</p>
+        <p data-s="2.94" data-e="4.10">去哪裡申請？</p>
+        <p data-s="4.76" data-e="7.30">這題我每個禮拜都會被問</p>
+        <p data-s="7.30" data-e="10.66">其實，一切都從一通電話開始</p>
+        <p data-s="10.66" data-e="12.16">首先，我們先撥打</p>
+        <p data-s="12.16" data-e="14.74">1966長照專線</p>
+        <p data-s="14.74" data-e="16.28">市話手機都能打</p>
+        <p data-s="16.28" data-e="18.26">前五分鐘免費唷</p>
+        <p data-s="18.26" data-e="18.98">接著</p>
+        <p data-s="18.98" data-e="22.44">政府會派照管專員到家裡評估</p>
+        <p data-s="22.44" data-e="24.42">專員會依照現場</p>
+        <p data-s="24.42" data-e="26.48">狀況核定長照等級</p>
+        <p data-s="26.48" data-e="27.90">評到2級以上</p>
+        <p data-s="27.90" data-e="29.90">就能用政府補助</p>
+        <p data-s="31.00" data-e="33.10">一般戶自付16%</p>
+        <p data-s="33.10" data-e="34.88">中低收入戶5%</p>
+        <p data-s="34.88" data-e="37.42">低收入戶不用另外自費</p>
+        <p data-s="38.16" data-e="40.80">最後，跟專員一起挑服務</p>
+        <p data-s="40.80" data-e="42.82">居家照顧、日照中心</p>
+        <p data-s="42.82" data-e="46.30">交通接送，都可以依需求安排</p>
+        <p data-s="46.30" data-e="47.60">照顧這件事</p>
+        <p data-s="47.60" data-e="49.76">家人不用一個人扛</p>
+        <p data-s="49.76" data-e="51.26">我是苗栗同心園</p>
+        <p data-s="51.26" data-e="53.06">日照中心的小陳主任</p>
+        <p data-s="53.06" data-e="55.56">家裡長輩也需要人照顧嗎？</p>
+        <p data-s="55.56" data-e="56.70">留言「補助」</p>
+        <p data-s="56.70" data-e="60.14">傳給你長照補助申請流程</p>
+        <p data-s="60.14" data-e="62.24">和日照收費表！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+      // 步驟狀態：亮起（主角）／完成
+      const ACTIVE = { backgroundColor: "#e8c9a0", color: "#22302a" };
+      const DONE = { backgroundColor: "#7e9a8b", color: "#22302a" };
+      const setStep = (s, state, t) => tl.to(s, { ...state, duration: 0.35, ease: "none" }, t);
+      const moveRing = (top, t) => tl.to("#ring", { y: top - 366, opacity: 1, duration: 0.4, ease: "power2.inOut" }, t);
+
+      // S1（0–7.00）標題第 0 格就在畫面上
+      gsap.set(["#s1-pill"], { opacity: 0 });
+      pop("#s1-q", 1.26);
+      fadeUp("#s1-pill", 5.58);
+
+      // S2（7.00–10.40）
+      pop("#s2-card", 8.76);
+
+      // S3（10.40–30.20）
+      gsap.set(["#ring", "#st1-pill", "#st3-pill", "#svc1", "#svc2", "#svc3", "#s3-fn", "#s4-card", "#b1", "#b2", "#b3", "#s4-fn"], { opacity: 0 });
+      fadeUp("#s3-title", 10.5);
+      slideIn("#st1", 10.9);
+      slideIn("#st2", 11.1);
+      slideIn("#st3", 11.3);
+      slideIn("#st4", 11.5);
+      setStep("#st1", ACTIVE, 12.16);
+      fadeIn("#ring", 12.16);
+      fadeUp("#st1-pill", 16.28);
+      fadeOut("#ring", 16.28, 0.45);
+      setStep("#st1", DONE, 20.06);
+      setStep("#st2", ACTIVE, 20.06);
+      moveRing(566, 20.06);
+      setStep("#st2", DONE, 24.86);
+      setStep("#st3", ACTIVE, 24.86);
+      moveRing(766, 24.86);
+      fadeUp("#st3-pill", 27.16);
+      fadeOut("#ring", 27.16, 0.45);
+      fadeIn("#s3-fn", 27.5);
+
+      // S4（30.20–37.60）自付比例卡疊在變暗的流程圖上
+      fadeOut("#s3-fn", 30.2);
+      fadeOut("#flow", 30.2, 0.4);
+      pop("#s4-card", 30.3);
+      tl.fromTo("#b1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 31.0);
+      tl.fromTo("#b1 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 31.0);
+      fadeIn("#s4-fn", 31.5);
+      tl.fromTo("#b2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 33.1);
+      tl.fromTo("#b2 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 33.1);
+      tl.fromTo("#b3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 34.88);
+      tl.fromTo("#b3 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 34.88);
+
+      // S5（37.60–46.00）回到流程圖，第 4 步
+      fadeOut("#s4-card", 37.6);
+      tl.to("#flow", { opacity: 1, duration: 0.35, ease: "none" }, 37.6);
+      setStep("#st3", DONE, 39.54);
+      setStep("#st4", ACTIVE, 39.54);
+      moveRing(966, 39.54);
+      breathe("#ring", 40.0, 41.1, 1.01);
+      fadeOut("#ring", 41.2, 0);
+      pop("#svc1", 41.2);
+      pop("#svc2", 41.88);
+      pop("#svc3", 42.82);
+
+      // S6（46.00–49.40）
+      fadeIn("#s6-emo", 47.6);
+
+      // S8 CTA（49.40–62.90）
+      gsap.set(["#s8-q", "#s8-card", "#s8-act"], { opacity: 0 });
+      fadeUp("#s8-q", 53.06);
+      pop("#s8-card", 55.56);
+      breathe("#s8-kw", 56.1, 62.8, 1.06);
+      fadeUp("#s8-act", 56.7);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 62.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
