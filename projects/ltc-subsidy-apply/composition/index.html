@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-resolution="portrait" data-theme="moss">
+<html lang="zh-Hant" data-resolution="portrait" data-theme="forest">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
@@ -15,21 +15,25 @@
       :root, [data-theme="moss"] {
         --bg: #22302a; --ink: #f3efe6; --on: #22302a; --hi: #ffffff; --onhi: #22302a; --muted: #b4bfb6;
         --r1: #d98b7a; --r2: #c9a66b; --r3: #e8c9a0; --r4: #7e9a8b;
+        --r2t: var(--r2); --r3t: var(--r3); --r4t: var(--r4);
         --soft: rgba(243, 239, 230, 0.1); --stepbg: rgba(243, 239, 230, 0.12); --stepink: rgba(243, 239, 230, 0.55);
       }
       [data-theme="cream"] {
         --bg: #f5eee2; --ink: #2f3e36; --on: #2f3e36; --hi: #2f3e36; --onhi: #f5eee2; --muted: #6b766f;
         --r1: #c97a68; --r2: #d1a35a; --r3: #e6b887; --r4: #9fbcaa;
+        --r2t: #946a24; --r3t: #a8622c; --r4t: #4f7a62;
         --soft: rgba(47, 62, 54, 0.07); --stepbg: rgba(47, 62, 54, 0.07); --stepink: rgba(47, 62, 54, 0.45);
       }
       [data-theme="forest"] {
         --bg: #44695a; --ink: #fbf7ef; --on: #22302a; --hi: #ffffff; --onhi: #22302a; --muted: #d3ddd6;
         --r1: #e39a88; --r2: #dcb779; --r3: #f0d3ab; --r4: #a9c4b4;
-        --soft: rgba(255, 255, 255, 0.13); --stepbg: rgba(255, 255, 255, 0.14); --stepink: rgba(255, 255, 255, 0.62);
+        --r2t: var(--r2); --r3t: var(--r3); --r4t: var(--r4);
+        --soft: rgba(255, 255, 255, 0.13); --stepbg: rgba(255, 255, 255, 0.12); --stepink: rgba(255, 255, 255, 0.8);
       }
       [data-theme="moss"] {
         --bg: #e3ece4; --ink: #22302a; --on: #22302a; --hi: #22302a; --onhi: #f3efe6; --muted: #5d6d63;
         --r1: #c97a68; --r2: #cfa25c; --r3: #ebc699; --r4: #8fb09d;
+        --r2t: #8a6322; --r3t: #a8622c; --r4t: #46705a;
         --soft: rgba(34, 48, 42, 0.07); --stepbg: rgba(34, 48, 42, 0.07); --stepink: rgba(34, 48, 42, 0.45);
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -71,6 +75,7 @@
       .step b { font-size: 60px; font-weight: 900; white-space: nowrap; }
       .step .pill { position: absolute; right: 24px; top: 50%; margin-top: -32px; font-size: 36px; padding: 10px 28px; }
       #ring { left: 51px; width: 978px; height: 198px; border: 9px solid var(--hi); border-radius: 42px; }
+      .step.done { background-color: var(--r4); color: var(--on); }
       .svc {
         top: 1170px; width: 290px; height: 160px; border-radius: 27px; background: var(--soft);
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
@@ -100,7 +105,7 @@
 
       <!-- S1：開場標題（0–7.00） -->
       <section id="g1" class="clip scene" data-start="0" data-duration="7.0" data-track-index="1">
-        <h1 id="s1-title" class="abs title" style="top:300px">長照補助<br /><span style="color:var(--r3)">去哪申請？</span></h1>
+        <h1 id="s1-title" class="abs title" style="top:300px">長照補助<br /><span style="color:var(--r3t)">去哪申請？</span></h1>
         <div id="s1-card" class="abs card" style="left:290px;top:680px;width:500px;height:440px">
           <span class="emo" style="font-size:200px">💬</span>
           <div id="s1-q" class="abs badge" style="right:-30px;top:-40px">?</div>
@@ -138,15 +143,15 @@
           <div class="abs" style="left:0;right:0;top:50px;text-align:center;font-size:72px;font-weight:900">自付比例</div>
           <div id="b1" class="abs bar-row" style="top:190px">
             <div class="lab">一般戶</div>
-            <div class="line"><div class="bar" style="width:520px;background:var(--r2)"></div><span class="val" style="color:var(--r2)">16%</span></div>
+            <div class="line"><div class="bar" style="width:520px;background:var(--r2)"></div><span class="val" style="color:var(--r2t)">16%</span></div>
           </div>
           <div id="b2" class="abs bar-row" style="top:380px">
             <div class="lab">中低收入戶</div>
-            <div class="line"><div class="bar" style="width:163px;background:var(--r3)"></div><span class="val" style="color:var(--r3)">5%</span></div>
+            <div class="line"><div class="bar" style="width:163px;background:var(--r3)"></div><span class="val" style="color:var(--r3t)">5%</span></div>
           </div>
           <div id="b3" class="abs bar-row" style="top:570px">
             <div class="lab">低收入戶</div>
-            <div class="line"><div class="bar" style="width:24px;background:var(--r4)"></div><span class="val" style="color:var(--r4)">0 元</span></div>
+            <div class="line"><div class="bar" style="width:24px;background:var(--r4)"></div><span class="val" style="color:var(--r4t)">0 元</span></div>
           </div>
           <div id="s4-fn" class="abs footnote" style="left:40px;right:40px;top:745px;line-height:1.4">給付額度內的自付比例<br />資料：衛福部、苗栗縣長照中心</div>
         </div>
@@ -157,8 +162,22 @@
         <div id="s6-emo" class="abs emo" style="left:0;right:0;top:1060px;text-align:center;font-size:150px">🫂</div>
       </section>
 
+      <!-- S7：完整流程圖總結（49.40–52.90） -->
+      <section id="g7" class="clip scene" data-start="49.4" data-duration="3.5" data-track-index="1">
+        <div id="g7flow" class="abs" style="inset:0">
+          <h1 class="abs title" style="top:190px">申請 4 步驟</h1>
+          <div class="abs step done" style="top:380px"><span class="num">1</span><span class="emo">📞</span><b>撥打 1966</b><span class="pill">前 5 分鐘免費</span></div>
+          <div class="abs step done" style="top:580px"><span class="num">2</span><span class="emo">🏠</span><b>照管專員到府評估</b></div>
+          <div class="abs step done" style="top:780px"><span class="num">3</span><span class="emo">📋</span><b>核定長照等級</b><span class="pill">2 級以上可補助</span></div>
+          <div class="abs step done" style="top:980px"><span class="num">4</span><span class="emo">🤝</span><b>跟專員挑服務</b></div>
+          <div class="abs svc" style="left:65px"><span class="emo">🏡</span>居家照顧</div>
+          <div class="abs svc" style="left:395px"><span class="emo">☀️</span>日照中心</div>
+          <div class="abs svc" style="left:725px"><span class="emo">🚐</span>交通接送</div>
+        </div>
+      </section>
+
       <!-- S8：結尾 CTA（49.40–62.90）；文字由 project.json 填入 -->
-      <section id="g8" class="clip scene" data-start="49.4" data-duration="13.5" data-track-index="1">
+      <section id="g8" class="clip scene" data-start="52.9" data-duration="10.0" data-track-index="1">
         <div id="s8-q" class="abs" data-cta="question" style="left:65px;right:65px;top:380px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">家裡長輩也需要人照顧嗎？</div>
         <div id="s8-card" class="abs" style="left:110px;top:720px;width:860px;height:380px;border-radius:48px;background:#ffffff;color:var(--on);display:flex;align-items:center;justify-content:center;gap:28px">
           <span class="emo" style="font-size:110px">💬</span>
@@ -278,7 +297,10 @@
       // S6（46.00–49.40）
       fadeIn("#s6-emo", 47.6);
 
-      // S8 CTA（49.40–62.90）
+      // S7（49.40–52.90）
+      fadeIn("#g7flow", 49.4);
+
+      // S8 CTA（52.90–62.90）
       gsap.set(["#s8-q", "#s8-card", "#s8-act"], { opacity: 0 });
       fadeUp("#s8-q", 53.06);
       pop("#s8-card", 55.56);
